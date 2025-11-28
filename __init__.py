@@ -1,0 +1,2 @@
+# Tienda Online Django Project
+
