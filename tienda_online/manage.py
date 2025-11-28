@@ -1,0 +1,35 @@
+#!/usr/bin/env python
+"""Django's command-line utility for administrative tasks."""
+import os
+import sys
+from pathlib import Path
+
+# Agregar el directorio padre al PYTHONPATH si no está
+if __name__ == '__main__':
+    # Obtener el directorio del archivo manage.py
+    manage_dir = Path(__file__).resolve().parent
+    # Obtener el directorio padre (raíz del proyecto)
+    project_root = manage_dir.parent
+    
+    # Agregar el directorio raíz al PYTHONPATH si no está
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
+
+
+def main():
+    """Run administrative tasks."""
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'tienda_online.settings')
+    try:
+        from django.core.management import execute_from_command_line
+    except ImportError as exc:
+        raise ImportError(
+            "Couldn't import Django. Are you sure it's installed and "
+            "available on your PYTHONPATH environment variable? Did you "
+            "forget to activate a virtual environment?"
+        ) from exc
+    execute_from_command_line(sys.argv)
+
+
+if __name__ == '__main__':
+    main()
+
